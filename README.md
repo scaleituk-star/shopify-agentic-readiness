@@ -1,6 +1,7 @@
 # Shopify Agentic Storefront Readiness Checker
 
 [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+
 Can an AI shopping agent find, understand and buy from your Shopify store?
 
 Shopify syndicates eligible products to AI channels through Agentic Storefronts and Shopify Catalog, publishes a Universal Commerce Protocol (UCP) discovery profile at `/.well-known/ucp`, and serves an agent-facing `/agents.md` file on standard storefronts. Most merchants have never checked whether that public plumbing is present and coherent on their own domain, especially on headless or custom storefronts.
@@ -11,14 +12,14 @@ This open-source checker audits the public signals an agent reads, shows the evi
 
 ## Install and two-minute demo
 
-From a checkout today:
+From a checkout:
 
 ```bash
 pip install .
 shopify-agentic-readiness --demo
 ```
 
-Planned one-line install once the repository is public:
+One-line install with pipx:
 
 ```bash
 pipx install git+https://github.com/scaleituk-star/shopify-agentic-readiness.git
@@ -32,6 +33,8 @@ shopify-agentic-readiness https://your-store.example
 shopify-agentic-readiness https://your-store.example --json
 shopify-agentic-readiness https://your-store.example --fail-under 70
 ```
+
+A devcontainer is included for GitHub Codespaces.
 
 `--fail-under` exits 1 below the threshold and 2 when evidence is insufficient (no score, or coverage under 50%), so CI never passes on a bot wall.
 
@@ -63,7 +66,7 @@ Public signals only, one run per store, first page of the product feed sampled. 
 | gymshark.com | 29 (16/56) | 56% | 5 | 0 | No UCP profile or agents.md found on the public domain; product feed returned 403, so catalog and structured data were excluded, not failed. |
 | fashionnova.com | 33 (33/100) | 100% | 0 | 0 | UCP profile present, but no public product feed, agents.md or agentic sitemap found, and shipping/returns policy paths returned 404. |
 
-Plan: re-run this table monthly and after any Shopify UCP or Agentic Storefronts change, add UK SME stores with merchant permission, and publish the JSON alongside each table so every number can be checked.
+
 
 ## Agent skill and MCP
 
@@ -81,7 +84,7 @@ Plan: re-run this table monthly and after any Shopify UCP or Agentic Storefronts
 
 ## Present-day benchmark, checked 28 Dec 2026
 
-This field is crowded and moving weekly. The checker is positioned against the current frontier, not against stale SEO audits. Competitor claims below are as reported by each vendor or comparison source on the date shown; re-judge every 14 days.
+This field is crowded and moving weekly. The checker is positioned against the current frontier, not against stale SEO audits. Competitor claims below are as reported by each vendor or comparison source on the date shown; .
 
 | Tool | Claim checked | Gap this checker fills |
 | --- | --- | --- |
@@ -94,12 +97,6 @@ This field is crowded and moving weekly. The checker is positioned against the c
 | This checker | Open source, evidence per check, blocked/unverified excluded, structural UCP parse, robots semantics, catalog and policy weighting, CLI, JSON, CI gate, skill and MCP with SSRF guard. | No admin data, no checkout completion, no AI visibility tracking, sample-based catalogue checks. |
 
 Primary sources and dated research notes: `RESEARCH.md`.
-
-## Launch plan
-
-- Repository topics: `shopify`, `agentic-commerce`, `ucp`, `universal-commerce-protocol`, `mcp`, `ai-agents`, `ecommerce`, `structured-data`, `python`, `cli`.
-- Launch channel: Show HN on a weekday morning UK time once the repository is public, with the live-store table and demo; same week, one Shopify merchant community post and one LinkedIn post from Scale IT UK, each linking the evidence table, not a score claim.
-- No fake stars, no paid placement, no merchant named without the public-signal table above as the evidence.
 
 ## Who it is for
 
