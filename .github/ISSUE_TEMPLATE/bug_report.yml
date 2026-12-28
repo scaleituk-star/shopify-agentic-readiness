@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible problem in Shopify Agentic Readiness Checker
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public signals only. Do not paste admin credentials or non-public store data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Smallest command or fixture that shows the problem. Synthetic data only.
+      placeholder: "shopify-agentic-readiness --demo"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag or commit, plus your Python or Node version.
+    validations:
+      required: true

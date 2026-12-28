@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement for Shopify Agentic Readiness Checker
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public signals only. Do not paste admin credentials or non-public store data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: The real workflow this would help, and who hits it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change, and what must stay true (safety rules, honest limits).
+    validations:
+      required: true
