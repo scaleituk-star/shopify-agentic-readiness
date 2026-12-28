@@ -1,5 +1,6 @@
 # Shopify Agentic Storefront Readiness Checker
 
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 Can an AI shopping agent find, understand and buy from your Shopify store?
 
 Shopify syndicates eligible products to AI channels through Agentic Storefronts and Shopify Catalog, publishes a Universal Commerce Protocol (UCP) discovery profile at `/.well-known/ucp`, and serves an agent-facing `/agents.md` file on standard storefronts. Most merchants have never checked whether that public plumbing is present and coherent on their own domain, especially on headless or custom storefronts.
